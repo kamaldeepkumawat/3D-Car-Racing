@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Turbo Circuit</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js" } }</script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" hidden>
+    <div class="panel tl"><div id="pos">1/4</div><div id="lap">Lap 1/3</div></div>
+    <div class="panel tr"><div id="time">0:00.000</div><div id="best">Best lap --</div><div id="gap"></div></div>
+    <div class="panel br"><div><span id="speed">0</span> km/h</div><div class="bar"><i id="nitro"></i></div><small>NITRO</small></div>
+    <canvas id="map" width="180" height="180"></canvas>
+  </div>
+  <div id="banner"></div>
+
+  <div id="menu" class="screen">
+    <h1>TURBO CIRCUIT</h1>
+    <p>3 laps. 3 rivals. Beat the fastest ghost.</p>
+    <div class="row">
+      <label>Difficulty
+        <select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+      </label>
+      <label>Car colour <input id="color" type="color" value="#e5243b"></label>
+    </div>
+    <button id="start">Start race</button>
+    <p class="help">WASD / arrows drive &middot; Shift nitro &middot; Space drift &middot; C camera &middot; R reset &middot; P pause &middot; M mute</p>
+    <h2>Leaderboard</h2>
+    <ol class="board"></ol>
+  </div>
+
+  <div id="results" class="screen" hidden>
+    <h1 id="resultTitle">Finished</h1>
+    <p id="resultTime"></p>
+    <form id="save" class="row">
+      <input id="name" maxlength="16" placeholder="Your name" required>
+      <button>Save score</button>
+    </form>
+    <p id="status"></p>
+    <ol class="board"></ol>
+    <button id="again">Back to menu</button>
+  </div>
+
+  <div id="touch" hidden>
+    <div><button data-key="left">&#9664;</button><button data-key="right">&#9654;</button></div>
+    <div><button data-key="nitro">N2O</button><button data-key="brake">BRAKE</button><button data-key="gas">GAS</button></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

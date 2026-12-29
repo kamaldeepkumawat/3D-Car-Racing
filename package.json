@@ -1,0 +1,17 @@
+{
+  "name": "turbo-circuit",
+  "version": "1.0.0",
+  "description": "Full-stack 3D car racing game: Three.js + Express + SQLite",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "three": "^0.188.0"
+  }
+}
